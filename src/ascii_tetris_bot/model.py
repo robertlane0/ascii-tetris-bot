@@ -39,9 +39,6 @@ class MLP:
         h = np.asarray(x, dtype=np.float32)
         if h.ndim == 1:
             h = h[None, :]
-            single = True
-        else:
-            single = False
         activations: list[np.ndarray] = [h]
         for i, (w, b) in enumerate(zip(self.weights, self.biases)):
             z = h @ w + b
@@ -54,7 +51,7 @@ class MLP:
             self._x = activations[0]
             self._activations = activations
         if h.shape[1] == 1:
-            return h[:, 0] if single else h[:, 0]
+            return h[:, 0]
         return h
 
     def predict(self, x: np.ndarray) -> np.ndarray:

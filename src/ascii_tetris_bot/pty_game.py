@@ -105,6 +105,7 @@ class AsciiTetrisPTY:
         os.close(slave)
         self._buf = b""
         self._closed = False
+        self.last_frame: bytes | None = None
         self._wait_for_title()
         # Start the game from the title screen.
         os.write(self.master, b"\r")
@@ -171,6 +172,7 @@ class AsciiTetrisPTY:
             if frame is not None:
                 state, _lines = parse_game_frame(frame)
                 if state is not None:
+                    self.last_frame = frame
                     return state
             if time.monotonic() > deadline:
                 raise TimeoutError("timed out waiting for game frame")

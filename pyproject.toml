@@ -1,7 +1,7 @@
 [project]
 name = "ascii-tetris-bot"
 version = "0.1.0"
-description = "Add your description here"
+description = "Train a neural network to play ASCII Tetris"
 readme = "README.md"
 authors = [
     { name = "robertlane0", email = "robertlane0@protonmail.com" }
