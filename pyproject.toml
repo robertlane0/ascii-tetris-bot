@@ -7,7 +7,9 @@ authors = [
     { name = "robertlane0", email = "robertlane0@protonmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "numpy>=2.5.5",
+]
 
 [project.scripts]
 ascii-tetris-bot = "ascii_tetris_bot:main"
