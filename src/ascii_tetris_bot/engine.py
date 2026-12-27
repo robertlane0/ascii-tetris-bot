@@ -115,6 +115,15 @@ def get_lib() -> ctypes.CDLL:
     lib.atbot_update.restype = ctypes.c_int
     lib.atbot_shape_cell.argtypes = [ctypes.c_int] * 4
     lib.atbot_shape_cell.restype = ctypes.c_int
+    ushort_p = ctypes.POINTER(ctypes.c_ushort)
+    float_p = ctypes.POINTER(ctypes.c_float)
+    lib.atbot_features.argtypes = [ushort_p, ctypes.c_int, ctypes.c_int, ctypes.c_float, float_p]
+    lib.atbot_features.restype = None
+    int_p = ctypes.POINTER(ctypes.c_int)
+    lib.atbot_features_batch.argtypes = [
+        ushort_p, ctypes.c_int, int_p, int_p, float_p, float_p
+    ]
+    lib.atbot_features_batch.restype = None
     _lib = lib
     return lib
 
